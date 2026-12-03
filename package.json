@@ -1,0 +1,12 @@
+{
+  "name": "servidor-de-minecraft",
+  "version": "1.0.0",
+  "description": "Hospedagem SERVIDOR DE MINECRAFT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
