@@ -2,103 +2,98 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SERVIDOR DE MINECRAFT</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#101810;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#1c3824;
- padding:22px;
- text-align:center;
- border-bottom:2px solid #4caf50;
-}
-header h1{font-size:23px;margin:0}
-main{max-width:850px;margin:30px auto;padding:15px}
-.card{
- background:#1c291f;
- border:1px solid #35563c;
- border-radius:14px;
- padding:22px;
- margin-bottom:18px;
-}
-.status{color:#ff7474;font-weight:bold}
-button{
- border:0;
- padding:13px 20px;
- border-radius:9px;
- background:#39a852;
- color:white;
- font-weight:bold;
- cursor:pointer;
- margin:5px;
-}
-button.secondary{background:#45534a}
-input{
- width:100%;
- padding:13px;
- border-radius:8px;
- border:1px solid #526b56;
- background:#101810;
- color:white;
- margin:10px 0;
-}
-footer{text-align:center;color:#89988b;padding:25px}
+body{margin:0;background:#101810;color:white;font-family:Arial}
+header{background:#1c3824;padding:22px;text-align:center}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:#1c291f;padding:20px;border-radius:14px;margin-bottom:18px}
+input{width:100%;padding:13px;margin:8px 0;background:#101810;color:white;border:1px solid #526b56;border-radius:8px}
+button{padding:12px 18px;margin:5px;background:#39a852;color:white;border:0;border-radius:8px;font-weight:bold}
+.server{background:#263b2b;padding:13px;border-radius:9px;margin-top:12px}
+small{color:#a9c5ad}
 </style>
 </head>
 <body>
 <header>
 <h1>🌳 SERVIDOR DE MINECRAFT</h1>
-<p>Sua hospedagem Minecraft</p>
+<p>Sua hospedagem Minecraft Java</p>
 </header>
 <main>
 <div class="card">
-<h2>Painel de controle</h2>
-<p>Status: <span class="status" id="status">Offline</span></p>
-<button onclick="alert('A infraestrutura ainda será conectada!')">
-INICIAR SERVIDOR
-</button>
-<button class="secondary" onclick="alert('A infraestrutura ainda será conectada!')">
-PARAR SERVIDOR
-</button>
-</div>
-
-<div class="card">
-<h2>Criar servidor</h2>
-<label>Nome do servidor</label>
-<input id="serverName" placeholder="Meu servidor Minecraft">
-<label>Versão</label>
-<input id="version" placeholder="Ex: 1.21.11">
+<h2>➕ Criar servidor</h2>
+<input id="name" placeholder="Nome do servidor">
+<input id="version" placeholder="Versão (ex: 1.21.11)">
 <button onclick="createServer()">CRIAR SERVIDOR</button>
 <p id="message"></p>
 </div>
 
 <div class="card">
-<h2>Recursos</h2>
-<p>🎮 Minecraft Java</p>
-<p>📁 Gerenciador de arquivos (em desenvolvimento)</p>
-<p>🔌 Plugins (em desenvolvimento)</p>
-<p>💻 Console (em desenvolvimento)</p>
+<h2>🖥️ Meus servidores</h2>
+<div id="servers">Carregando...</div>
+</div>
+<div class="card">
+<h2>📊 Sistema</h2>
+<p>Hospedagem: <b>Online</b></p>
+<p>Edição: Minecraft Java</p>
+<p>Execução real: ainda não conectada</p>
 </div>
 </main>
-<footer>SERVIDOR DE MINECRAFT © 2026</footer>
 <script>
-function createServer(){
- const name=document.getElementById('serverName').value.trim();
- const version=document.getElementById('version').value.trim();
+async function loadServers(){
+ const box=document.getElementById("servers");
+ try{
+  const r=await fetch("/api/servers");
+  if(!r.ok)throw Error();
+  const list=await r.json();
+  box.innerHTML="";
+  if(!list.length){
+   box.textContent="Nenhum servidor cadastrado.";
+   return;
+  }
+  list.forEach(s=>{
+   const item=document.createElement("div");
+   item.className="server";
+   const title=document.createElement("b");
+   title.textContent=s.name;
+   const info=document.createElement("p");
+   info.textContent="Minecraft Java "+s.version+" | "+s.status;
+   const id=document.createElement("small");
+   id.textContent="ID: "+s.id;
+   item.append(title,info,id);
+   box.appendChild(item);
+  });
+ }catch(e){
+  box.textContent="Não foi possível carregar os servidores.";
+ }
+}
+async function createServer(){
+ const name=document.getElementById("name").value.trim();
+ const version=document.getElementById("version").value.trim();
+ const msg=document.getElementById("message");
  if(!name||!version){
-  document.getElementById('message').textContent='Preencha os campos!';
+  msg.textContent="Preencha todos os campos.";
   return;
  }
- document.getElementById('message').textContent=
- 'Projeto cadastrado: '+name+' | Minecraft '+version+
- '. A conexão com a infraestrutura ainda será implementada.';
+ try{
+  const r=await fetch("/api/servers",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({name,version})
+  });
+  const data=await r.json();
+  if(!r.ok)throw Error(data.error);
+  msg.textContent="Servidor cadastrado com sucesso!";
+  document.getElementById("name").value="";
+  document.getElementById("version").value="";
+  loadServers();
+ }catch(e){
+  msg.textContent=e.message||"Erro ao cadastrar.";
+ }
 }
+loadServers();
 </script>
 </body>
-  </html>
+</html>
