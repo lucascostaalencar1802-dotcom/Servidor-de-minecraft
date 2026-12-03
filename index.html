@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERVIDOR DE MINECRAFT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101810;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#1c3824;
+ padding:22px;
+ text-align:center;
+ border-bottom:2px solid #4caf50;
+}
+header h1{font-size:23px;margin:0}
+main{max-width:850px;margin:30px auto;padding:15px}
+.card{
+ background:#1c291f;
+ border:1px solid #35563c;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:18px;
+}
+.status{color:#ff7474;font-weight:bold}
+button{
+ border:0;
+ padding:13px 20px;
+ border-radius:9px;
+ background:#39a852;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px;
+}
+button.secondary{background:#45534a}
+input{
+ width:100%;
+ padding:13px;
+ border-radius:8px;
+ border:1px solid #526b56;
+ background:#101810;
+ color:white;
+ margin:10px 0;
+}
+footer{text-align:center;color:#89988b;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌳 SERVIDOR DE MINECRAFT</h1>
+<p>Sua hospedagem Minecraft</p>
+</header>
+<main>
+<div class="card">
+<h2>Painel de controle</h2>
+<p>Status: <span class="status" id="status">Offline</span></p>
+<button onclick="alert('A infraestrutura ainda será conectada!')">
+INICIAR SERVIDOR
+</button>
+<button class="secondary" onclick="alert('A infraestrutura ainda será conectada!')">
+PARAR SERVIDOR
+</button>
+</div>
+
+<div class="card">
+<h2>Criar servidor</h2>
+<label>Nome do servidor</label>
+<input id="serverName" placeholder="Meu servidor Minecraft">
+<label>Versão</label>
+<input id="version" placeholder="Ex: 1.21.11">
+<button onclick="createServer()">CRIAR SERVIDOR</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Recursos</h2>
+<p>🎮 Minecraft Java</p>
+<p>📁 Gerenciador de arquivos (em desenvolvimento)</p>
+<p>🔌 Plugins (em desenvolvimento)</p>
+<p>💻 Console (em desenvolvimento)</p>
+</div>
+</main>
+<footer>SERVIDOR DE MINECRAFT © 2026</footer>
+<script>
+function createServer(){
+ const name=document.getElementById('serverName').value.trim();
+ const version=document.getElementById('version').value.trim();
+ if(!name||!version){
+  document.getElementById('message').textContent='Preencha os campos!';
+  return;
+ }
+ document.getElementById('message').textContent=
+ 'Projeto cadastrado: '+name+' | Minecraft '+version+
+ '. A conexão com a infraestrutura ainda será implementada.';
+}
+</script>
+</body>
+  </html>
